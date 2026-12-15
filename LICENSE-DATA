@@ -1,0 +1,7 @@
+CC0 1.0 Universal — Bundled Synthetic Fixture Data Dedication
+
+All synthetic datasets, SQLite SQL scripts, CSVs, JSON/JSONL fixture files, and
+expected defect assertions under invoice-reconciliation/, composite-key-joins/,
+pairwise-api-schema/, openapi-msw/, and stateful-telemetry/ are dedicated to the
+public domain under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).
+Code, GitHub Action scripts, and documentation are licensed under the MIT License (see LICENSE).
