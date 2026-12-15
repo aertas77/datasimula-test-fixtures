@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "cache_results": {
+      "type": "boolean"
+    },
+    "compress_response": {
+      "type": "boolean"
+    },
+    "include_facets": {
+      "type": "boolean"
+    },
+    "include_highlights": {
+      "type": "boolean"
+    },
+    "include_totals": {
+      "type": "boolean"
+    },
+    "expand_authors": {
+      "type": "boolean"
+    },
+    "return_snippets": {
+      "type": "boolean"
+    },
+    "track_timing": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cache_results",
+    "compress_response",
+    "include_facets",
+    "include_highlights",
+    "include_totals",
+    "expand_authors",
+    "return_snippets",
+    "track_timing"
+  ],
+  "additionalProperties": false
+}

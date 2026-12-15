@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataSimula Synthetic Fixture Bench — SQL, JSON Schema, Pairwise &amp; Telemetry</title>
+  <meta name="description" content="Interactive browser test bench for deterministic SQL joins, JSON Schema 2020-12 negative payloads, 8-flag pairwise coverage, and telemetry alert hysteresis. Powered by DataSimula.">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b31;
+      --border: #263354;
+      --text: #eaf0ff;
+      --muted: #9fb0d6;
+      --accent: #5eead4;
+      --accent2: #60a5fa;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --good: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background: rgba(94, 234, 212, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+    }
+    h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 12px 0 10px; line-height: 1.18; }
+    .lead { color: var(--muted); max-width: 780px; font-size: 1.05rem; margin: 0 0 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 10px; text-decoration: none;
+      font-weight: 600; font-size: 0.93rem; cursor: pointer; border: 1px solid var(--border);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #06201c; border-color: transparent; }
+    .btn-secondary { background: var(--panel); color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .card {
+      background: rgba(19, 27, 49, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h2 { font-size: 1.15rem; margin: 0 0 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin: 0 0 14px; }
+    .out {
+      background: #070b16;
+      border: 1px solid #1e2946;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      color: #cfe0ff;
+      white-space: pre-wrap;
+      margin: 10px 0 14px;
+      min-height: 98px;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button.act {
+      background: #1d2b4f; color: var(--text); border: 1px solid #354a82;
+      border-radius: 8px; padding: 7px 12px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+    }
+    button.act:hover { border-color: var(--accent2); background: #243663; }
+    .card-link { color: var(--accent); font-size: 0.88rem; text-decoration: none; font-weight: 600; }
+    .card-link:hover { text-decoration: underline; }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">100% Browser-Local WebAssembly · Zero Server Uploads · CC0 Fixtures</span>
+    <h1>DataSimula Synthetic Fixture Bench</h1>
+    <p class="lead">
+      Try four interactive data-quality and API-testing probes below, then open <strong>DataSimula</strong> to generate custom multi-table SQL/DuckDB/Parquet fixtures, OpenAPI &amp; MSW 2 mocks, JSON Schema negative tests, and stateful telemetry in your browser.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://datasimula.com/?utm_source=github_pages&utm_medium=referral&utm_campaign=dec15_wave2" target="_blank" rel="noopener">Open DataSimula Generator →</a>
+      <a class="btn btn-secondary" href="https://datasimula.com/fixture-studio/?utm_source=github_pages&utm_medium=referral&utm_campaign=dec15_wave2" target="_blank" rel="noopener">Fixture Studio (SQL / OpenAPI / DuckDB / Parquet)</a>
+      <a class="btn btn-secondary" href="https://datasimula.com/schema-fixtures/?utm_source=github_pages&utm_medium=referral&utm_campaign=dec15_wave2" target="_blank" rel="noopener">JSON Schema Negative Tests</a>
+      <a class="btn btn-secondary" href="https://datasimula.com/telemetry/?utm_source=github_pages&utm_medium=referral&utm_campaign=dec15_wave2" target="_blank" rel="noopener">Stateful Telemetry Studio</a>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div>
+          <h2>1. Missing Invoice Line vs. Foreign Keys</h2>
+          <p>Invoice 1001 has lines <code>2×48.73</code>, <code>3×42.56</code>, and <code>2×18.33</code>. Toggle a deleted child row and inspect what foreign-key checks miss.</p>
+          <div class="controls">
+            <button class="act" onclick="runInvoice(false)">Full 3 Lines (Seed 42)</button>
+            <button class="act" onclick="runInvoice(true)">Delete Line 1 (2×48.73)</button>
+          </div>
+          <div class="out" id="inv-out"></div>
+        </div>
+        <a class="card-link" href="https://datasimula.com/guides/synthetic-invoice-data/?utm_source=github_pages&utm_medium=referral&utm_campaign=dec15_wave2" target="_blank" rel="noopener">Download 30-invoice SQLite + Excel exercise →</a>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2>2. Pairwise 8-Flag API Coverage (9 vs. 256)</h2>
+          <p>Verify that 9 deterministic requests cover all 112 two-flag combinations across 8 boolean flags—and inspect an uncovered 3-flag triple.</p>
+          <div class="controls">
+            <button class="act" onclick="runPairwise('pairs')">Verify 2-Way Pairs</button>
+            <button class="act" onclick="runPairwise('triples')">Inspect Missing 3-Way Triples</button>
+          </div>
+          <div class="out" id="pw-out"></div>
+        </div>
+        <a class="card-link" href="https://datasimula.com/guides/pairwise-api-testing/?utm_source=github_pages&utm_medium=referral&utm_campaign=dec15_wave2" target="_blank" rel="noopener">Open Pairwise API Testing Lab →</a>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2>3. JSON Schema Boundary &amp; Pointer Check</h2>
+          <p>Test <code>quantity</code> values <code>0, 1, 10, 11</code> on <code>/lines/0/quantity</code> (allowed <code>1..10</code>) and assert both verdict and failing keyword.</p>
+          <div class="controls">
+            <button class="act" onclick="runSchema(0)">qty = 0</button>
+            <button class="act" onclick="runSchema(1)">qty = 1</button>
+            <button class="act" onclick="runSchema(10)">qty = 10</button>
+            <button class="act" onclick="runSchema(11)">qty = 11</button>
+          </div>
+          <div class="out" id="sc-out"></div>
+        </div>
+        <a class="card-link" href="https://datasimula.com/schema-fixtures/?utm_source=github_pages&utm_medium=referral&utm_campaign=dec15_wave2" target="_blank" rel="noopener">Generate JSON Schema 2020-12 fixtures →</a>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2>4. Alert Hysteresis on Latency Traces</h2>
+          <p>Rule: fire once after 2 consecutive readings &gt; 250 ms; reset when &lt; 250 ms. Run on <code>[40, 62, 39, 550, 734, 493, 75, 44, 57]</code>.</p>
+          <div class="controls">
+            <button class="act" onclick="runTelemetry(2)">2-Sample Hysteresis</button>
+            <button class="act" onclick="runTelemetry(1)">Naive 1-Sample Threshold</button>
+          </div>
+          <div class="out" id="tel-out"></div>
+        </div>
+        <a class="card-link" href="https://datasimula.com/telemetry/?utm_source=github_pages&utm_medium=referral&utm_campaign=dec15_wave2" target="_blank" rel="noopener">Open Stateful Telemetry Studio →</a>
+      </section>
+    </div>
+
+    <footer>
+      Built by <a href="https://datasimula.com/?utm_source=github_pages&utm_medium=referral&utm_campaign=dec15_wave2" target="_blank" rel="noopener">DataSimula</a> ·
+      <a href="https://datasimula.com/guides/?utm_source=github_pages&utm_medium=referral&utm_campaign=dec15_wave2" target="_blank" rel="noopener">5 Free CC0 Datasets &amp; Guides</a> ·
+      <a href="https://datasimula.com/llms.txt" target="_blank" rel="noopener">llms.txt</a> ·
+      <a href="https://github.com/aertas77/datasimula-test-fixtures" target="_blank" rel="noopener">GitHub Verification Suite</a>
+    </footer>
+  </div>
+
+  <script>
+    const LINES = [{id:"line-1", p:48.73, q:2}, {id:"line-2", p:42.56, q:3}, {id:"line-3", p:18.33, q:2}];
+    function runInvoice(dropFirst) {
+      const active = dropFirst ? LINES.slice(1) : LINES;
+      const sumUnit = active.reduce((s, r) => s + r.p, 0).toFixed(2);
+      const sumExt = active.reduce((s, r) => s + r.p * r.q, 0).toFixed(2);
+      document.getElementById("inv-out").textContent =
+        "Rows present: " + active.length + " | PRAGMA foreign_key_check: 0 errors\n" +
+        "SUM(unit_price) only:   " + sumUnit + " (unit-price bug)\n" +
+        "SUM(unit_price * qty):  " + sumExt + (dropFirst ? " (SHORT by 97.46 vs 261.80 control!)" : " (matches 261.80 control total)");
+    }
+
+    const FLAGS = ["cache_results","compress_response","include_facets","include_highlights","include_totals","expand_authors","return_snippets","track_timing"];
+    const REQS = [
+      [0,0,0,0,0,0,0,0],[0,1,1,1,1,1,1,1],[1,0,1,0,1,0,1,0],
+      [1,1,0,1,0,1,0,1],[0,0,0,1,1,0,0,1],[0,1,0,0,0,0,1,0],
+      [0,0,1,0,0,1,0,0],[0,0,0,0,0,0,0,1],[0,0,0,1,0,0,0,0]
+    ];
+    function runPairwise(mode) {
+      if (mode === "pairs") {
+        const seen = new Set();
+        for (const r of REQS) {
+          for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) seen.add(i + ":" + r[i] + "|" + j + ":" + r[j]);
+        }
+        document.getElementById("pw-out").textContent =
+          "Requests tested: 9 (96.5% fewer than 256 exhaustive)\n" +
+          "2-way pairs covered: " + seen.size + " / 112 (100.0%)\n" +
+          "All 28 flag pairs exercised across (false,false), (false,true), (true,false), (true,true).";
+      } else {
+        const seen3 = new Set();
+        for (const r of REQS) {
+          for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) for (let k = j + 1; k < 8; k++)
+            seen3.add(i + ":" + r[i] + "|" + j + ":" + r[j] + "|" + k + ":" + r[k]);
+        }
+        document.getElementById("pw-out").textContent =
+          "3-way triples covered by 9 requests: " + seen3.size + " / 448\n" +
+          "Missing triples: " + (448 - seen3.size) + " (e.g. cache_results=true + compress_response=true + include_facets=true)\n" +
+          "Add targeted 3-way regression cases where subsystems interact.";
+      }
+    }
+
+    function runSchema(qty) {
+      const valid = qty >= 1 && qty <= 10;
+      const kw = qty < 1 ? "minimum" : (qty > 10 ? "maximum" : "(none)");
+      const ptr = valid ? "(valid)" : "/lines/0/quantity";
+      document.getElementById("sc-out").textContent =
+        'Payload: {"currency":"CAD","lines":[{"sku":"SKU-01","quantity":' + qty + '}]}\n' +
+        "Expected valid:   " + valid + "\n" +
+        "Expected pointer: " + ptr + " | keyword: " + kw;
+    }
+
+    function runTelemetry(nConsec) {
+      const samples = [40, 62, 39, 550, 734, 493, 75, 44, 57];
+      let streak = 0, active = false, firedAt = [];
+      samples.forEach((ms, i) => {
+        if (ms > 250) {
+          streak++;
+          if (!active && streak >= nConsec) { active = true; firedAt.push("sample #" + (i + 1) + " (" + ms + " ms)"); }
+        } else { streak = 0; active = false; }
+      });
+      document.getElementById("tel-out").textContent =
+        "Trace (ms): " + samples.join(", ") + "\n" +
+        "Alerts fired: " + firedAt.length + " -> " + firedAt.join(", ") + "\n" +
+        (nConsec === 2 ? "Sample #6 (493 ms) stays deduplicated in the same incident; sample #7 (75 ms) resets." : "Naive 1-sample rule triggers early on transient single spikes.");
+    }
+
+    runInvoice(false);
+    runPairwise("pairs");
+    runSchema(0);
+    runTelemetry(2);
+  </script>
+</body>
+</html>

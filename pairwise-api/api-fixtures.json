@@ -1,0 +1,155 @@
+{
+  "seed": 42,
+  "mode": "pairwise",
+  "fixtures": [
+    {
+      "payload": {
+        "cache_results": false,
+        "compress_response": false,
+        "include_facets": false,
+        "include_highlights": false,
+        "include_totals": false,
+        "expand_authors": false,
+        "return_snippets": false,
+        "track_timing": false
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "payload": {
+        "cache_results": false,
+        "compress_response": true,
+        "include_facets": true,
+        "include_highlights": true,
+        "include_totals": true,
+        "expand_authors": true,
+        "return_snippets": true,
+        "track_timing": true
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "payload": {
+        "cache_results": true,
+        "compress_response": false,
+        "include_facets": true,
+        "include_highlights": false,
+        "include_totals": true,
+        "expand_authors": false,
+        "return_snippets": true,
+        "track_timing": false
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "payload": {
+        "cache_results": true,
+        "compress_response": true,
+        "include_facets": false,
+        "include_highlights": true,
+        "include_totals": false,
+        "expand_authors": true,
+        "return_snippets": false,
+        "track_timing": true
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "payload": {
+        "cache_results": false,
+        "compress_response": false,
+        "include_facets": false,
+        "include_highlights": true,
+        "include_totals": true,
+        "expand_authors": false,
+        "return_snippets": false,
+        "track_timing": true
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "payload": {
+        "cache_results": false,
+        "compress_response": true,
+        "include_facets": false,
+        "include_highlights": false,
+        "include_totals": false,
+        "expand_authors": false,
+        "return_snippets": true,
+        "track_timing": false
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "payload": {
+        "cache_results": false,
+        "compress_response": false,
+        "include_facets": true,
+        "include_highlights": false,
+        "include_totals": false,
+        "expand_authors": true,
+        "return_snippets": false,
+        "track_timing": false
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "payload": {
+        "cache_results": false,
+        "compress_response": false,
+        "include_facets": false,
+        "include_highlights": false,
+        "include_totals": false,
+        "expand_authors": false,
+        "return_snippets": false,
+        "track_timing": true
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "payload": {
+        "cache_results": false,
+        "compress_response": false,
+        "include_facets": false,
+        "include_highlights": true,
+        "include_totals": false,
+        "expand_authors": false,
+        "return_snippets": false,
+        "track_timing": false
+      },
+      "expected": {
+        "valid": true
+      }
+    }
+  ],
+  "coverage": {
+    "fields": [
+      "cache_results",
+      "compress_response",
+      "include_facets",
+      "include_highlights",
+      "include_totals",
+      "expand_authors",
+      "return_snippets",
+      "track_timing"
+    ],
+    "pairs": 112,
+    "fixtures": 9
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Warehouse Orders Fixture Contract",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/orders": {
+      "get": {
+        "operationId": "listOrders",
+        "responses": {
+          "200": {
+            "description": "Deterministic seeded order list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "order_id",
+                      "tier",
+                      "elapsed_hours",
+                      "on_time_48h"
+                    ],
+                    "properties": {
+                      "order_id": {
+                        "type": "string"
+                      },
+                      "tier": {
+                        "type": "string",
+                        "enum": [
+                          "expedited",
+                          "standard"
+                        ]
+                      },
+                      "elapsed_hours": {
+                        "type": "number"
+                      },
+                      "on_time_48h": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
