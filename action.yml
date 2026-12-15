@@ -1,0 +1,34 @@
+name: "DataSimula Synthetic Fixture & Contract Verifier"
+description: "Verify SQLite foreign-key & control totals, 2-way pairwise API flag coverage, JSON Schema negative pointers, and UTC telemetry cadence in CI."
+author: "DataSimula (https://datasimula.com)"
+branding:
+  icon: "database"
+  color: "blue"
+inputs:
+  sql-file:
+    description: "Optional SQLite DDL+INSERT fixture file to verify foreign keys and control totals."
+    required: false
+    default: ""
+  pairwise-json:
+    description: "Optional DataSimula pairwise JSON fixture bundle to assert 100% 2-way boolean pair coverage."
+    required: false
+    default: ""
+  negative-cases-jsonl:
+    description: "Optional JSONL file of negative contract cases requiring expected_pointer and expected_keyword."
+    required: false
+    default: ""
+  telemetry-csv:
+    description: "Optional UTC time-series CSV to check strict timestamp ordering and expected cadence seconds."
+    required: false
+    default: ""
+  expected-cadence-seconds:
+    description: "Expected interval in seconds between consecutive telemetry rows (0 disables cadence equality check)."
+    required: false
+    default: "0"
+runs:
+  using: "composite"
+  steps:
+    - name: Run DataSimula CI Fixture Verifier
+      shell: bash
+      run: |
+        python3 "${{ github.action_path }}/datasimula_ci.py"           --sql-file "${{ inputs.sql-file }}"           --pairwise-json "${{ inputs.pairwise-json }}"           --negative-cases-jsonl "${{ inputs.negative-cases-jsonl }}"           --telemetry-csv "${{ inputs.telemetry-csv }}"           --expected-cadence-seconds "${{ inputs.expected-cadence-seconds }}"

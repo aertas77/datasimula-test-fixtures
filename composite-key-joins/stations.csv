@@ -1,0 +1,17 @@
+region_code,station_code,station_name,elevation_m
+region-01,station-01,North Relay 01,145
+region-01,station-02,North Relay 02,180
+region-01,station-03,North Relay 03,215
+region-01,station-04,North Relay 04,250
+region-01,station-05,North Relay 05,285
+region-01,station-06,North Relay 06,320
+region-01,station-07,North Relay 07,355
+region-01,station-08,North Relay 08,390
+region-02,station-01,Coastal Relay 01,385
+region-02,station-02,Coastal Relay 02,420
+region-02,station-03,Coastal Relay 03,455
+region-02,station-04,Coastal Relay 04,490
+region-02,station-05,Coastal Relay 05,525
+region-02,station-06,Coastal Relay 06,560
+region-02,station-07,Coastal Relay 07,595
+region-02,station-08,Coastal Relay 08,630

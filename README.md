@@ -42,3 +42,32 @@ python3 verify_fixtures.py
 - [`aertas77/datasimula-stateful-telemetry-benchmarks`](https://huggingface.co/datasets/aertas77/datasimula-stateful-telemetry-benchmarks)
 - [`aertas77/datasimula-synthetic-support-tickets`](https://huggingface.co/datasets/aertas77/datasimula-synthetic-support-tickets)
 - [`aertas77/datasimula-warehouse-quality-dashboard`](https://huggingface.co/datasets/aertas77/datasimula-warehouse-quality-dashboard)
+
+
+## Use as a GitHub Action (`action.yml`)
+
+Verify deterministic SQLite foreign keys, 2-way pairwise boolean API flag coverage, JSON Schema negative pointer discipline, and UTC telemetry cadence in CI with zero third-party dependencies:
+
+```yaml
+- uses: aertas77/datasimula-test-fixtures@v1
+  with:
+    sql-file: invoices/invoice-example.sql
+    pairwise-json: pairwise-api/api-fixtures.json
+    negative-cases-jsonl: json-schema-negative/cases.jsonl
+    telemetry-csv: telemetry/equipment_readings_12h.csv
+    expected-cadence-seconds: "43200"
+```
+
+## Install as an AI Coding Agent Skill (`SKILL.md`)
+
+Compatible with Claude Code, OpenAI Codex, Cursor, Gemini CLI / Antigravity, and Windsurf:
+
+```bash
+npx skills add aertas77/datasimula-test-fixtures
+# Or install directly from DataSimula's live llms.txt:
+npx llmstxt-cli add https://datasimula.com/llms.txt
+```
+
+- [`aertas77/datasimula-composite-key-sql-joins`](https://huggingface.co/datasets/aertas77/datasimula-composite-key-sql-joins)
+- [`aertas77/datasimula-openapi-msw-fixtures`](https://huggingface.co/datasets/aertas77/datasimula-openapi-msw-fixtures)
+- **Interactive Spaces:** [`datasimula-fixture-bench`](https://huggingface.co/spaces/aertas77/datasimula-fixture-bench) · [`datasimula-sql-join-traps`](https://huggingface.co/spaces/aertas77/datasimula-sql-join-traps)
